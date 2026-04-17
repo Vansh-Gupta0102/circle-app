@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Circle Learning App</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    width: 450px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+canvas {
+    border-radius: 10px;
+    background: #f5f5f5;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #4facfe;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00c6ff;
+    transform: scale(1.05);
+}
+
+#infoBox {
+    margin-top: 15px;
+    padding: 10px;
+    background: #eef;
+    border-radius: 10px;
+    font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>✨ Smart Circle Learning App</h2>
+
+<div class="container">
+<canvas id="canvas" width="400" height="400"></canvas>
+
+<br><br>
+
+<button onclick="showRadius()">Radius</button>
+<button onclick="showDiameter()">Diameter</button>
+<button onclick="showChord()">Chord</button>
+<button onclick="showTangent()">Tangent</button>
+<button onclick="showCenter()">Center</button>
+<button onclick="showArea()">Area</button>
+<button onclick="showCircumference()">Circumference</button>
+<button onclick="reset()">Reset</button>
+
+<div id="infoBox">Click any button to learn about circle parts 👆</div>
+
+</div>
+
+<script>
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+let info = document.getElementById("infoBox");
+
+let cx = 200;
+let cy = 200;
+let r = 100;
+
+function drawCircle() {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, 2*Math.PI);
+    ctx.strokeStyle = "#333";
+    ctx.lineWidth = 3;
+    ctx.shadowColor = "#4facfe";
+    ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+}
+
+function reset() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawCircle();
+    info.innerHTML = "Click any button to learn about circle parts 👆";
+}
+
+drawCircle();
+
+// Radius
+function showRadius() {
+    reset();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r, cy);
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillText("Radius", cx + 20, cy - 10);
+
+    info.innerHTML = "<b>Radius:</b> Distance from the center of the circle to any point on the circle.";
+}
+
+// Diameter
+function showDiameter() {
+    reset();
+    ctx.beginPath();
+    ctx.moveTo(cx - r, cy);
+    ctx.lineTo(cx + r, cy);
+    ctx.strokeStyle = "blue";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillText("Diameter", cx - 40, cy - 10);
+
+    info.innerHTML = "<b>Diameter:</b> A line passing through the center connecting two points on the circle. It is twice the radius.";
+}
+
+// Chord
+function showChord() {
+    reset();
+    ctx.beginPath();
+    ctx.moveTo(cx - 60, cy - 40);
+    ctx.lineTo(cx + 60, cy - 40);
+    ctx.strokeStyle = "green";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillText("Chord", cx - 20, cy - 50);
+
+    info.innerHTML = "<b>Chord:</b> A line segment joining any two points on the circle.";
+}
+
+// Tangent
+function showTangent() {
+    reset();
+    ctx.beginPath();
+    ctx.moveTo(cx - 150, cy - r);
+    ctx.lineTo(cx + 150, cy - r);
+    ctx.strokeStyle = "purple";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillText("Tangent", cx + 70, cy - r - 10);
+
+    info.innerHTML = "<b>Tangent:</b> A line that touches the circle at exactly one point.";
+}
+
+// Center
+function showCenter() {
+    reset();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, 2*Math.PI);
+    ctx.fillStyle = "black";
+    ctx.fill();
+
+    info.innerHTML = "<b>Center:</b> The fixed point in the middle of the circle.";
+}
+
+// Area
+function showArea() {
+    reset();
+    ctx.fillText("Area", 180, 30);
+
+    info.innerHTML = "<b>Area:</b> Space inside the circle. Formula: π × r².";
+}
+
+// Circumference
+function showCircumference() {
+    reset();
+    ctx.fillText("Circumference", 140, 30);
+
+    info.innerHTML = "<b>Circumference:</b> The boundary or perimeter of the circle. Formula: 2πr.";
+}
+
+</script>
+
+</body>
+</html>
